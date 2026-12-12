@@ -1,0 +1,931 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#7b1226">
+<title>medGuts – كلية الطب – جامعة البصرة</title>
+<meta name="description" content="موقع المرحلة الأولى – كلية الطب العام – جامعة البصرة – كروب A: الجداول والامتحانات والواجبات والتنبيهات والمحاضرات.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --primary:#7b1226; --accent:#e8b4a0;
+  --bg:#14040a; --bg2:#1d070f; --card:#260b14; --card2:#30101a;
+  --line:rgba(232,180,160,.16); --text:#f6e9e4; --muted:#c4a39b;
+  --ok:#6fcf97; --warn:#f2c14e; --danger:#ff8080; --on-primary:#fff;
+  --radius:16px; --shadow:0 10px 30px rgba(0,0,0,.35);
+}
+[data-theme=light]{
+  --bg:#fbf3f0; --bg2:#f5e6e1; --card:#ffffff; --card2:#fbefec;
+  --line:rgba(123,18,38,.16); --text:#2a0a12; --muted:#7a5a60; --shadow:0 8px 24px rgba(123,18,38,.12);
+  --warn:#b7791f; --ok:#2f855a; --danger:#c53030;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Cairo',Tahoma,system-ui,sans-serif;color:var(--text);line-height:1.7;
+  background:radial-gradient(900px 500px at 85% -5%,color-mix(in srgb,var(--primary) 60%,transparent),transparent),
+             radial-gradient(700px 500px at 0% 30%,color-mix(in srgb,var(--primary) 25%,transparent),transparent),var(--bg);
+  background-attachment:fixed;min-height:100vh}
+a{color:inherit}
+button,input,select,textarea{font-family:inherit;font-size:1rem;color:inherit}
+.wrap{width:min(1100px,100% - 28px);margin-inline:auto}
+
+/* header */
+header.top{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 78%,transparent);border-bottom:1px solid var(--line)}
+header .row{display:flex;align-items:center;gap:12px;padding:10px 0}
+.logo{display:flex;align-items:center;gap:8px;font-weight:900;font-size:1.35rem;text-decoration:none;letter-spacing:.2px;white-space:nowrap}
+.logo .mark{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(135deg,var(--primary),color-mix(in srgb,var(--primary) 55%,#000));box-shadow:0 4px 14px color-mix(in srgb,var(--primary) 60%,transparent)}
+.logo .mark svg{width:20px;height:20px;stroke:var(--accent);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.logo b{color:var(--accent)}
+nav.links{display:flex;gap:4px;overflow-x:auto;flex:1;scrollbar-width:none;padding:2px}
+nav.links::-webkit-scrollbar{display:none}
+nav.links a{padding:6px 14px;border-radius:999px;text-decoration:none;color:var(--muted);font-weight:600;white-space:nowrap;font-size:.95rem;transition:.2s}
+nav.links a:hover{background:color-mix(in srgb,var(--primary) 40%,transparent);color:var(--text)}
+.iconbtn{border:1px solid var(--line);background:var(--card);border-radius:12px;height:38px;min-width:38px;padding:0 10px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-weight:700}
+.iconbtn:hover{border-color:var(--accent)}
+body.admin #lockbtn{background:var(--primary);color:var(--on-primary);border-color:transparent}
+
+/* admin bar */
+#adminbar{display:none;position:sticky;top:57px;z-index:40;background:linear-gradient(90deg,var(--primary),color-mix(in srgb,var(--primary) 60%,#000));color:#fff;padding:8px 0;box-shadow:var(--shadow)}
+body.admin #adminbar{display:block}
+#adminbar .wrap{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#adminbar .st{font-weight:700;font-size:.9rem;margin-inline-end:auto}
+#adminbar button{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:10px;padding:4px 12px;cursor:pointer;font-weight:600;font-size:.88rem}
+#adminbar button:hover{background:rgba(255,255,255,.26)}
+.adm{display:none!important}
+body.admin .adm{display:inline-flex!important}
+
+/* hero */
+.hero{padding:44px 0 26px;position:relative}
+.eyebrow{color:var(--accent);font-weight:700;letter-spacing:.3px;font-size:.95rem}
+.hero h1{margin:6px 0 4px;font-size:clamp(2.6rem,9vw,4.6rem);line-height:1.05;font-weight:900}
+.hero h1 b{color:var(--accent)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chip{padding:4px 14px;border-radius:999px;border:1px solid var(--line);background:color-mix(in srgb,var(--primary) 35%,transparent);font-weight:700;font-size:.9rem}
+.hero p.tag{max-width:560px;color:var(--muted);margin:6px 0 16px}
+.ecg{width:min(420px,90%);height:46px;margin:6px 0 10px;overflow:visible}
+.ecg path{fill:none;stroke:var(--accent);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:420;stroke-dashoffset:420;animation:beat 3.2s linear infinite;filter:drop-shadow(0 0 5px color-mix(in srgb,var(--accent) 70%,transparent))}
+@keyframes beat{to{stroke-dashoffset:-420}}
+.countdown{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--shadow);margin-top:10px}
+.countdown .lbl{color:var(--muted);font-size:.9rem}
+.countdown .ttl{font-weight:800;font-size:1.15rem;margin-bottom:10px}
+.cd{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:440px}
+.cd div{background:color-mix(in srgb,var(--primary) 30%,var(--bg2));border:1px solid var(--line);border-radius:14px;text-align:center;padding:8px 2px}
+.cd b{display:block;font-size:1.7rem;line-height:1.1;font-variant-numeric:tabular-nums}
+.cd span{font-size:.78rem;color:var(--muted)}
+.heroBtns{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+
+.btn{border:0;cursor:pointer;border-radius:12px;padding:8px 18px;font-weight:700;display:inline-flex;align-items:center;gap:6px;text-decoration:none;
+  background:linear-gradient(135deg,var(--primary),color-mix(in srgb,var(--primary) 60%,#000));color:var(--on-primary);transition:.2s}
+.btn:hover{filter:brightness(1.15);transform:translateY(-1px)}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--text)}
+.btn.ghost:hover{border-color:var(--accent)}
+.btn.danger{background:#8b1a1a}
+.btn.sm{padding:3px 11px;font-size:.82rem;border-radius:9px}
+
+/* grids & cards */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:14px 0 8px}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow)}
+.panel h3{margin:0 0 10px;font-size:1.05rem;display:flex;align-items:center;gap:8px}
+section.sec{padding:34px 0 6px;scroll-margin-top:110px}
+.sechead{display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.sechead .no{font-weight:900;color:var(--accent);opacity:.8;font-size:1.05rem}
+.sechead h2{margin:0;font-size:1.55rem;font-weight:900;flex:1}
+.empty{color:var(--muted);text-align:center;padding:12px;margin:0}
+.pill{background:var(--primary);color:var(--on-primary);border-radius:999px;font-size:.72rem;padding:1px 10px;margin-inline-start:8px;font-weight:700}
+
+.tag{display:inline-block;border-radius:8px;padding:0 9px;font-size:.78rem;font-weight:700;border:1px solid var(--line)}
+.tag.theory{background:color-mix(in srgb,var(--accent) 22%,transparent);color:var(--accent)}
+.tag.practical{background:color-mix(in srgb,var(--primary) 55%,transparent);color:#ffd9d0}
+[data-theme=light] .tag.practical{color:var(--primary);background:color-mix(in srgb,var(--primary) 12%,#fff)}
+[data-theme=light] .tag.theory{color:#8a4a3a}
+
+/* schedule */
+.days{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.daycard{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px}
+.daycard.is-today{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),var(--shadow)}
+.dayhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.dayhead h3{margin:0;font-size:1.1rem}
+.lec{display:flex;gap:10px;padding:9px 0;border-top:1px dashed var(--line);align-items:flex-start}
+.lec:first-of-type{border-top:0}
+.lec .time{min-width:78px;font-weight:800;font-size:.86rem;color:var(--accent);font-variant-numeric:tabular-nums;line-height:1.35}
+.lec .time small{display:block;color:var(--muted);font-weight:600}
+.lec .body{flex:1;min-width:0}
+.lec .nm{font-weight:800;cursor:pointer;background:none;border:0;padding:0;text-align:start}
+.lec .nm:hover{color:var(--accent);text-decoration:underline}
+.lec .meta{font-size:.84rem;color:var(--muted)}
+
+/* event cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.ev{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px;display:flex;gap:12px;position:relative}
+.ev.past{opacity:.55}
+.ev.done .t{text-decoration:line-through;opacity:.7}
+.date{min-width:58px;height:66px;border-radius:14px;background:linear-gradient(160deg,var(--primary),color-mix(in srgb,var(--primary) 50%,#000));color:#fff;text-align:center;display:flex;flex-direction:column;justify-content:center;line-height:1.15;flex-shrink:0}
+.date b{font-size:1.6rem}
+.date span{font-size:.72rem;opacity:.9}
+.ev .info{flex:1;min-width:0}
+.ev .t{font-weight:800;font-size:1.05rem}
+.ev .m{color:var(--muted);font-size:.86rem}
+.ev .notes{font-size:.88rem;margin-top:4px;white-space:pre-wrap}
+.badge{display:inline-block;font-size:.76rem;font-weight:800;border-radius:8px;padding:0 9px;background:color-mix(in srgb,var(--accent) 18%,transparent);color:var(--accent)}
+.badge.hot{background:rgba(255,128,128,.18);color:var(--danger)}
+.badge.past{background:rgba(150,150,150,.2);color:var(--muted)}
+.row2{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;align-items:center}
+.chk{display:inline-flex;gap:6px;align-items:center;cursor:pointer;font-weight:600;font-size:.9rem}
+.chk input{width:18px;height:18px;accent-color:var(--primary)}
+
+/* alerts */
+.alert{background:var(--card);border:1px solid var(--line);border-inline-start:5px solid var(--accent);border-radius:var(--radius);padding:12px 14px;margin-bottom:10px}
+.alert.important{border-inline-start-color:var(--danger)}
+.alert.warn{border-inline-start-color:var(--warn)}
+.alert .h{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.alert .h b{font-size:1.02rem}
+.alert .h small{color:var(--muted);margin-inline-start:auto}
+.alert p{margin:4px 0 0;white-space:pre-wrap}
+
+/* subjects */
+.subjects{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.subj{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--radius);padding:16px;cursor:pointer;text-align:start;transition:.2s;position:relative;display:flex;flex-direction:column;gap:2px}
+.subj:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:var(--shadow)}
+.subj .ic{font-size:1.9rem;line-height:1.2}
+.subj .nm{font-weight:900;font-size:1.1rem}
+.subj .dr{color:var(--muted);font-size:.84rem}
+.subj .cnt{margin-top:6px;display:flex;gap:6px;flex-wrap:wrap}
+.subj .ctl{position:absolute;top:8px;inset-inline-end:8px;gap:4px}
+
+/* upcoming mini list */
+.mini{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px dashed var(--line);align-items:center}
+.mini:first-of-type{border-top:0}
+.mini .t{font-weight:700}
+.mini .m{color:var(--muted);font-size:.82rem}
+
+/* modal */
+#modal,#cfm{position:fixed;inset:0;z-index:100;display:none;background:rgba(5,0,2,.72);backdrop-filter:blur(4px);align-items:flex-start;justify-content:center;overflow-y:auto;padding:5vh 12px}
+#modal.open,#cfm.open{display:flex}
+#cfm{z-index:150}
+.box{background:var(--card);border:1px solid var(--line);border-radius:20px;width:min(560px,100%);box-shadow:0 24px 60px rgba(0,0,0,.5);overflow:hidden;animation:pop .18s ease}
+@keyframes pop{from{transform:translateY(12px);opacity:0}}
+.box .mh{display:flex;align-items:center;gap:10px;padding:14px 18px;background:linear-gradient(90deg,var(--primary),color-mix(in srgb,var(--primary) 55%,#000));color:#fff}
+.box .mh h3{margin:0;flex:1;font-size:1.15rem}
+.box .mh button{background:rgba(255,255,255,.18);border:0;color:#fff;width:32px;height:32px;border-radius:9px;cursor:pointer;font-size:1.1rem}
+.box .mb{padding:16px 18px 18px}
+.fld{margin-bottom:12px}
+.fld label{display:block;font-weight:700;font-size:.9rem;margin-bottom:3px;color:var(--muted)}
+.fld input[type=text],.fld input[type=password],.fld input[type=date],.fld input[type=time],.fld select,.fld textarea{width:100%;padding:9px 12px;border-radius:11px;border:1px solid var(--line);background:var(--bg2);outline:none}
+.fld input:focus,.fld select:focus,.fld textarea:focus{border-color:var(--accent)}
+.fld input[type=color]{width:100%;height:42px;border:1px solid var(--line);border-radius:11px;background:var(--bg2);padding:3px}
+.fld.ltr input{direction:ltr;text-align:start}
+.acts{display:flex;gap:8px;margin-top:6px;flex-wrap:wrap}
+.acts .sp{flex:1}
+.tabs{display:flex;gap:6px;margin-bottom:12px}
+.tabs button{flex:1;padding:8px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);cursor:pointer;font-weight:800}
+.tabs button.on{background:var(--primary);color:var(--on-primary);border-color:transparent}
+.file{display:flex;gap:10px;align-items:center;padding:10px;border:1px solid var(--line);border-radius:12px;margin-bottom:8px;background:var(--bg2)}
+.file .fi{font-size:1.4rem}
+.file .fb{flex:1;min-width:0}
+.file .fb b{display:block;overflow-wrap:anywhere}
+.file .fb small{color:var(--muted)}
+.hint{font-size:.82rem;color:var(--muted);margin:2px 0 10px}
+
+/* MCQ */
+.qgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.qcard{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--radius);padding:16px;display:flex;flex-direction:column;gap:6px}
+.qcard .nm{font-weight:900;font-size:1.05rem}
+.qcard .cn{color:var(--muted);font-size:.86rem}
+.qlist .qi{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-top:1px dashed var(--line)}
+.qlist .qi:first-child{border-top:0}
+.qlist .qi .qt{flex:1;min-width:0;overflow-wrap:anywhere}
+.qlist .qi small{color:var(--muted);display:block}
+.qbar{height:8px;background:var(--bg2);border-radius:99px;overflow:hidden;margin:6px 0 14px;border:1px solid var(--line)}
+.qbar i{display:block;height:100%;background:linear-gradient(90deg,var(--primary),var(--accent));transition:width .25s}
+.qtxt{font-weight:800;font-size:1.1rem;margin:0 0 12px;white-space:pre-wrap;overflow-wrap:anywhere}
+.qopt{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:start;padding:10px 12px;margin-bottom:8px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);cursor:pointer;font-weight:600;transition:.15s}
+.qopt:hover:not(:disabled){border-color:var(--accent)}
+.qopt .l{min-width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:color-mix(in srgb,var(--primary) 50%,transparent);font-weight:900;font-size:.85rem;color:#fff;flex-shrink:0}
+.qopt.correct{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,var(--bg2))}
+.qopt.wrong{border-color:var(--danger);background:color-mix(in srgb,var(--danger) 16%,var(--bg2))}
+.qopt:disabled{cursor:default;color:inherit}
+.qexp{margin:6px 0 4px;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--accent) 12%,transparent);border:1px dashed var(--line);white-space:pre-wrap}
+.score{text-align:center;padding:8px 0}
+.score b{font-size:3rem;display:block;color:var(--accent);line-height:1.2}
+footer{margin-top:50px;padding:26px 0 40px;border-top:1px solid var(--line);color:var(--muted);text-align:center;font-size:.9rem}
+#toast{position:fixed;bottom:22px;inset-inline:0;margin:auto;width:max-content;max-width:90%;background:var(--primary);color:#fff;padding:9px 20px;border-radius:12px;font-weight:700;z-index:200;opacity:0;pointer-events:none;transition:.25s;transform:translateY(10px)}
+#toast.show{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap row">
+    <a class="logo" href="#top" id="logo"></a>
+    <nav class="links">
+      <a href="#home">الرئيسية</a>
+      <a href="#schedule">الجداول</a>
+      <a href="#exams">الامتحانات</a>
+      <a href="#assignments">الواجبات</a>
+      <a href="#alerts">التنبيهات</a>
+      <a href="#subjects">المواد والمحاضرات</a>
+      <a href="#mcq">أسئلة MCQ</a>
+    </nav>
+    <button class="iconbtn" id="themebtn" data-a="theme" title="تبديل الوضع">◐</button>
+    <button class="iconbtn" id="lockbtn" data-a="lock" title="دخول المشرف">🔒</button>
+  </div>
+</header>
+
+<div id="adminbar">
+  <div class="wrap">
+    <span class="st">وضع المشرف — التعديلات تُحفظ على هذا الجهاز، اضغط «تصدير ونشر» لتظهر للطلاب</span>
+    <button data-a="settings">⚙ الإعدادات والتصميم</button>
+    <button data-a="pass">🔑 كلمة المرور</button>
+    <button data-a="export">⬇ تصدير ونشر</button>
+    <button data-a="import">⬆ استيراد</button>
+    <button data-a="revert">↺ النسخة المنشورة</button>
+    <button data-a="wipe">🧹 مسح كل البيانات</button>
+    <button data-a="logout">خروج</button>
+  </div>
+</div>
+
+<main id="top">
+  <div id="app"></div>
+</main>
+
+<div id="modal"></div>
+<div id="cfm"></div>
+<div id="toast"></div>
+<input type="file" id="importfile" accept="application/json,.json" hidden>
+
+<script>
+/* ============================== أدوات ============================== */
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid = () => Math.random().toString(36).slice(2, 9) + Date.now().toString(36).slice(-3);
+function safeUrl(u){
+  u = String(u || '').trim(); if (!u) return '';
+  if (/^https?:\/\//i.test(u)) return u;
+  if (/^[a-z][a-z0-9+.-]*:/i.test(u)) return '';   // يمنع javascript: و data: وغيرها
+  return 'https://' + u;
+}
+function hash(str){
+  let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
+  for (let i = 0, ch; i < str.length; i++){ ch = str.charCodeAt(i); h1 = Math.imul(h1 ^ ch, 2654435761); h2 = Math.imul(h2 ^ ch, 1597334677); }
+  h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+  h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+  return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(36);
+}
+const passHashOf = p => hash('medGuts::' + p);
+
+const DAYS = ['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+const MONTHS = ['كانون الثاني','شباط','آذار','نيسان','أيار','حزيران','تموز','آب','أيلول','تشرين الأول','تشرين الثاني','كانون الأول'];
+const pad = n => String(n).padStart(2, '0');
+const todayStr = () => { const d = new Date(); return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`; };
+function fmtTime(t){ if (!t) return ''; const [h, m] = t.split(':').map(Number); const ap = h >= 12 ? 'م' : 'ص'; return `${h % 12 || 12}:${pad(m)} ${ap}`; }
+function parseDT(date, time, defTime){ if (!date) return null; const d = new Date(`${date}T${time || defTime || '00:00'}`); return isNaN(d) ? null : d; }
+function fmtDate(date){ const d = new Date(date + 'T00:00'); if (isNaN(d)) return ''; return `${DAYS[d.getDay()]} ${d.getDate()} ${MONTHS[d.getMonth()]} ${d.getFullYear()}`; }
+function left(dt){
+  const now = new Date();
+  const d = Math.round((new Date(dt.getFullYear(), dt.getMonth(), dt.getDate()) - new Date(now.getFullYear(), now.getMonth(), now.getDate())) / 864e5);
+  if (dt < now) return {t:'انتهى', c:'past'};
+  if (d === 0) return {t:'اليوم', c:'hot'};
+  if (d === 1) return {t:'غداً', c:'hot'};
+  if (d === 2) return {t:'بعد يومين', c:'hot'};
+  if (d <= 10) return {t:`بعد ${d} أيام`, c: d <= 3 ? 'hot' : ''};
+  return {t:`بعد ${d} يوماً`, c:''};
+}
+
+/* ============================== البيانات ============================== */
+const DKEY = 'medguts_data_v1', DONEKEY = 'medguts_done_v1', THEMEKEY = 'medguts_theme', ADMKEY = 'medguts_admin';
+
+const DEFAULTS = {
+  settings: {
+    siteName: 'medGuts',
+    uni: 'جامعة البصرة', college: 'كلية الطب العام', stage: 'المرحلة الأولى', group: 'كروب A',
+    tagline: 'جدولك وامتحاناتك وواجباتك ومحاضراتك… كلها بمكان واحد.',
+    telegram: '', footer: 'medGuts · كلية الطب – جامعة البصرة',
+    primary: '#7b1226', accent: '#e8b4a0',
+    passHash: 'wzi2fjzzt8'                       // كلمة المرور الافتراضية: medGuts2026
+  },
+  subjects: [], schedule: [], exams: [], assignments: [], alerts: [], mcq: []
+};
+
+let S = null, hasDraft = false;
+
+function normalize(d){
+  const o = JSON.parse(JSON.stringify(DEFAULTS));
+  if (d && typeof d === 'object'){
+    Object.assign(o.settings, d.settings || {});
+    ['subjects','schedule','exams','assignments','alerts','mcq'].forEach(k => { if (Array.isArray(d[k])) o[k] = d[k]; });
+    o.subjects.forEach(s => { if (!Array.isArray(s.files)) s.files = []; });
+  }
+  return o;
+}
+async function loadData(forcePublished){
+  let base = null, draft = null;
+  try { const r = await fetch('data.json?' + Date.now(), {cache:'no-store'}); if (r.ok) base = await r.json(); } catch(e){}
+  if (!forcePublished){ try { draft = JSON.parse(localStorage.getItem(DKEY) || 'null'); } catch(e){} }
+  hasDraft = !!draft;
+  S = normalize(draft || base || DEFAULTS);
+}
+function save(msg){
+  try { localStorage.setItem(DKEY, JSON.stringify(S)); hasDraft = true; if (msg) toast(msg); }
+  catch(e){ toast('تعذّر الحفظ على هذا المتصفح (الوضع الخاص؟)'); }
+  render(); refreshModal();
+}
+const isAdmin = () => sessionStorage.getItem(ADMKEY) === '1';
+const subj = id => S.subjects.find(s => s.id === id);
+const subjName = id => (subj(id) || {}).name || '—';
+const getDone = () => { try { return JSON.parse(localStorage.getItem(DONEKEY) || '{}'); } catch(e){ return {}; } };
+
+/* ============================== واجهة عامة ============================== */
+let toastT;
+function toast(m){ const t = $('#toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 2600); }
+const admBtn = (attrs, label, cls='ghost') => `<button class="btn sm ${cls} adm" ${attrs}>${label}</button>`;
+
+function applyTheme(){
+  const s = S.settings;
+  document.documentElement.style.setProperty('--primary', s.primary);
+  document.documentElement.style.setProperty('--accent', s.accent);
+  document.documentElement.dataset.theme = localStorage.getItem(THEMEKEY) === 'light' ? 'light' : 'dark';
+  document.title = `${s.siteName} – ${s.college} – ${s.uni}`;
+  const lum = c => { const n = parseInt(c.slice(1), 16); return (0.299*(n>>16) + 0.587*((n>>8)&255) + 0.114*(n&255)); };
+  document.documentElement.style.setProperty('--on-primary', lum(s.primary) > 170 ? '#1a0509' : '#fff');
+}
+
+/* ============================== العرض ============================== */
+function eventsList(){
+  const L = [];
+  S.exams.forEach(e => { const dt = parseDT(e.date, e.time, '09:00'); if (dt) L.push({kind:'امتحان', title: e.title + (e.subjectId ? ' — ' + subjName(e.subjectId) : ''), dt}); });
+  S.assignments.forEach(a => { const dt = parseDT(a.date, a.time, '23:59'); if (dt) L.push({kind:'تسليم واجب', title: a.title + (a.subjectId ? ' — ' + subjName(a.subjectId) : ''), dt}); });
+  return L.filter(x => x.dt > new Date()).sort((a, b) => a.dt - b.dt);
+}
+
+function lectureRow(x, withDay){
+  const adm = isAdmin();
+  return `<div class="lec">
+    <div class="time">${fmtTime(x.start)}<small>${fmtTime(x.end)}</small></div>
+    <div class="body">
+      <button class="nm" data-a="open-subj" data-id="${esc(x.subjectId)}">${esc(subjName(x.subjectId))}</button>
+      <span class="tag ${x.kind === 'practical' ? 'practical' : 'theory'}">${x.kind === 'practical' ? 'عملي' : 'نظري'}</span>
+      <div class="meta">${[x.room, x.doctor].filter(Boolean).map(esc).join(' · ')}</div>
+    </div>
+    ${admBtn(`data-a="edit-sched" data-id="${x.id}"`, '✎')}
+  </div>`;
+}
+
+function renderSchedule(){
+  const td = new Date().getDay();
+  const days = [0,1,2,3,4,5,6].filter(d => d < 5 || S.schedule.some(x => x.day === d));
+  return `<div class="days">` + days.map(d => {
+    const items = S.schedule.filter(x => x.day === d).sort((a, b) => (a.start || '').localeCompare(b.start || ''));
+    return `<div class="daycard ${d === td ? 'is-today' : ''}">
+      <div class="dayhead"><h3>${DAYS[d]}${d === td ? '<span class="pill">اليوم</span>' : ''}</h3>${admBtn(`data-a="add-sched" data-day="${d}"`, '+ محاضرة')}</div>
+      ${items.length ? items.map(lectureRow).join('') : '<p class="empty">لا توجد محاضرات</p>'}
+    </div>`;
+  }).join('') + `</div>`;
+}
+
+function dateBox(date){ const d = new Date(date + 'T00:00'); return `<div class="date"><b>${d.getDate()}</b><span>${MONTHS[d.getMonth()]}</span></div>`; }
+
+function renderExams(){
+  const items = S.exams.map(e => ({e, dt: parseDT(e.date, e.time, '09:00')})).filter(x => x.dt);
+  const up = items.filter(x => x.dt >= new Date()).sort((a, b) => a.dt - b.dt);
+  const past = items.filter(x => x.dt < new Date()).sort((a, b) => b.dt - a.dt);
+  if (!items.length) return '<p class="empty">لا توجد امتحانات مضافة</p>';
+  const card = ({e, dt}) => { const l = left(dt); return `<div class="ev ${l.c === 'past' ? 'past' : ''}">
+    ${dateBox(e.date)}
+    <div class="info">
+      <div class="t">${esc(e.title)}</div>
+      <div class="m">${esc(subjName(e.subjectId))}${e.type ? ' · ' + esc(e.type) : ''}</div>
+      <div class="m">${fmtDate(e.date)}${e.time ? ' · ' + fmtTime(e.time) : ''}${e.room ? ' · ' + esc(e.room) : ''}</div>
+      ${e.notes ? `<div class="notes">${esc(e.notes)}</div>` : ''}
+      <div class="row2"><span class="badge ${l.c}">${l.t}</span>${admBtn(`data-a="edit-exam" data-id="${e.id}"`, '✎ تعديل')}</div>
+    </div></div>`; };
+  return `<div class="cards">${up.map(card).join('')}${past.map(card).join('')}</div>`;
+}
+
+function renderAssignments(){
+  const done = getDone();
+  const items = S.assignments.map(a => ({a, dt: parseDT(a.date, a.time, '23:59')})).filter(x => x.dt);
+  if (!items.length) return '<p class="empty">لا توجد واجبات مضافة</p>';
+  items.sort((x, y) => (!!done[x.a.id] - !!done[y.a.id]) || (x.dt - y.dt));
+  return `<div class="cards">` + items.map(({a, dt}) => { const l = left(dt), d = !!done[a.id]; const url = safeUrl(a.link); return `<div class="ev ${d ? 'done' : ''} ${l.c === 'past' && !d ? 'past' : ''}">
+    ${dateBox(a.date)}
+    <div class="info">
+      <div class="t">${esc(a.title)}</div>
+      <div class="m">${esc(subjName(a.subjectId))}</div>
+      <div class="m">آخر موعد: ${fmtDate(a.date)}${a.time ? ' · ' + fmtTime(a.time) : ''}</div>
+      ${a.notes ? `<div class="notes">${esc(a.notes)}</div>` : ''}
+      <div class="row2">
+        <span class="badge ${d ? '' : l.c}">${d ? 'تم ✔' : l.t}</span>
+        <label class="chk"><input type="checkbox" data-a="toggle-done" data-id="${a.id}" ${d ? 'checked' : ''}> سلّمته</label>
+        ${url ? `<a class="btn sm ghost" href="${esc(url)}" target="_blank" rel="noopener">رابط</a>` : ''}
+        ${admBtn(`data-a="edit-asg" data-id="${a.id}"`, '✎ تعديل')}
+      </div>
+    </div></div>`; }).join('') + `</div>`;
+}
+
+function renderAlerts(){
+  if (!S.alerts.length) return '<p class="empty">لا توجد تنبيهات</p>';
+  const list = [...S.alerts].sort((a, b) => (!!b.pinned - !!a.pinned) || String(b.date).localeCompare(String(a.date)));
+  const ic = {important:'🔴', warn:'🟡', info:'🔵'};
+  return list.map(n => `<div class="alert ${esc(n.level)}">
+    <div class="h"><span>${ic[n.level] || '🔵'}</span><b>${esc(n.title)}</b>${n.pinned ? '<span class="badge">📌 مثبّت</span>' : ''}<small>${n.date ? fmtDate(n.date) : ''}</small>${admBtn(`data-a="edit-alert" data-id="${n.id}"`, '✎')}</div>
+    ${n.body ? `<p>${esc(n.body)}</p>` : ''}
+  </div>`).join('');
+}
+
+function renderSubjects(){
+  if (!S.subjects.length) return '<p class="empty">لا توجد مواد مضافة</p>';
+  return `<div class="subjects">` + S.subjects.map(s => {
+    const t = s.files.filter(f => f.kind === 'theory').length, p = s.files.filter(f => f.kind === 'practical').length;
+    return `<div class="subj" data-a="open-subj" data-id="${s.id}" tabindex="0" role="button">
+      <span class="adm ctl">${admBtn(`data-a="edit-subj" data-id="${s.id}"`, '✎')}</span>
+      <span class="ic">${esc(s.icon || '📘')}</span>
+      <span class="nm">${esc(s.name)}</span>
+      <span class="dr">${esc(s.doctor || '')}</span>
+      <span class="cnt"><span class="tag theory">نظري ${t}</span><span class="tag practical">عملي ${p}</span></span>
+    </div>`; }).join('') + `</div>`;
+}
+
+const LET = ['A','B','C','D','E'];
+function renderMcq(){
+  const adm = isAdmin();
+  if (!S.mcq.length) return '<p class="empty">لا توجد أسئلة مضافة بعد</p>';
+  const cnt = id => S.mcq.filter(q => q.subjectId === id).length;
+  const cards = [{id:'all', name:'كل المواد', icon:'🎯', n:S.mcq.length}, ...S.subjects.filter(s => cnt(s.id)).map(s => ({id:s.id, name:s.name, icon:s.icon || '📘', n:cnt(s.id)}))];
+  const loose = S.mcq.filter(q => !subj(q.subjectId)).length;
+  if (loose && S.subjects.some(s => cnt(s.id))) cards.push({id:'none', name:'بدون مادة', icon:'❔', n:loose});
+  let h = `<div class="qgrid">` + cards.map(c => `<div class="qcard"><span style="font-size:1.8rem">${esc(c.icon)}</span><span class="nm">${esc(c.name)}</span><span class="cn">${c.n} سؤال</span><button class="btn sm" data-a="start-quiz" data-sid="${esc(c.id)}">ابدأ الاختبار</button></div>`).join('') + `</div>`;
+  if (adm) h += `<div class="panel qlist" style="margin-top:16px"><h3>إدارة الأسئلة (${S.mcq.length})</h3>` + S.mcq.map(q => `<div class="qi"><div class="qt">${esc(q.q)}<small>${esc(subjName(q.subjectId))} · الجواب: ${LET[q.correct] || '?'}</small></div>${admBtn(`data-a="edit-mcq" data-id="${q.id}"`, '✎ تعديل')}</div>`).join('') + `</div>`;
+  return h;
+}
+
+let quiz = null;
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+function startQuiz(sid){
+  const pool = S.mcq.filter(q => sid === 'all' || (sid === 'none' ? !subj(q.subjectId) : q.subjectId === sid));
+  if (!pool.length){ toast('لا توجد أسئلة'); return; }
+  quiz = {sid, ids: shuffle(pool).map(q => q.id), i:0, picked:null, score:0, wrong:[]};
+  modalState = {type:'quiz'}; drawQuiz();
+}
+function drawQuiz(){
+  const total = quiz.ids.length;
+  const title = quiz.sid === 'all' ? 'كل المواد' : quiz.sid === 'none' ? 'بدون مادة' : subjName(quiz.sid);
+  if (quiz.i >= total){
+    const pct = Math.round(quiz.score / total * 100);
+    const wrongQs = quiz.wrong.map(id => byId(S.mcq, id)).filter(Boolean);
+    openBox('🎯 النتيجة — ' + esc(title), `<div class="score"><b>${quiz.score} / ${total}</b>${pct}%</div>
+      ${wrongQs.length ? `<h4 style="margin:10px 0 6px">أسئلة أخطأت بها</h4>` + wrongQs.map(q => `<div class="file" style="display:block"><b>${esc(q.q)}</b><br><small>الجواب الصحيح: ${LET[q.correct]}) ${esc(q.options[q.correct])}</small>${q.exp ? `<div class="qexp">${esc(q.exp)}</div>` : ''}</div>`).join('') : '<p class="empty">ممتاز! كل إجاباتك صحيحة 🎉</p>'}
+      <div class="acts"><button class="btn" data-a="start-quiz" data-sid="${esc(quiz.sid)}">إعادة الاختبار</button>${wrongQs.length ? '<button class="btn ghost" data-a="quiz-wrong">أعد الأخطاء فقط</button>' : ''}<button class="btn ghost" data-a="close">إغلاق</button></div>`);
+    return;
+  }
+  const q = byId(S.mcq, quiz.ids[quiz.i]);
+  if (!q){ quiz.i++; drawQuiz(); return; }
+  const done = quiz.picked !== null;
+  openBox('📝 ' + esc(title), `
+    <div class="hint">سؤال ${quiz.i + 1} من ${total} · الدرجة: ${quiz.score}</div>
+    <div class="qbar"><i style="width:${Math.round(quiz.i / total * 100)}%"></i></div>
+    <p class="qtxt">${esc(q.q)}</p>
+    ${q.options.map((o, i) => `<button class="qopt ${done ? (i === q.correct ? 'correct' : i === quiz.picked ? 'wrong' : '') : ''}" data-a="quiz-pick" data-i="${i}" ${done ? 'disabled' : ''}><span class="l">${LET[i]}</span><span>${esc(o)}</span></button>`).join('')}
+    ${done ? `${q.exp ? `<div class="qexp">💡 ${esc(q.exp)}</div>` : ''}<div class="acts"><button class="btn" data-a="quiz-next">${quiz.i + 1 >= total ? 'عرض النتيجة' : 'السؤال التالي ←'}</button></div>` : ''}`);
+}
+
+function renderToday(){
+  const td = new Date().getDay();
+  const items = S.schedule.filter(x => x.day === td).sort((a, b) => (a.start || '').localeCompare(b.start || ''));
+  return items.length ? items.map(x => lectureRow(x)).join('') : '<p class="empty">لا توجد محاضرات اليوم 🎉</p>';
+}
+function renderNext(){
+  const ev = eventsList().slice(0, 4);
+  return ev.length ? ev.map(e => `<div class="mini"><div><div class="t">${esc(e.title)}</div><div class="m">${e.kind} · ${fmtDate(todayStrOf(e.dt))}</div></div><span class="badge ${left(e.dt).c}">${left(e.dt).t}</span></div>`).join('') : '<p class="empty">لا توجد مواعيد قادمة</p>';
+}
+const todayStrOf = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+
+function render(){
+  applyTheme();
+  const s = S.settings;
+  document.body.classList.toggle('admin', isAdmin());
+  $('#logo').innerHTML = `<span class="mark"><svg viewBox="0 0 24 24"><path d="M3 12h4l2-6 4 12 2-6h6"/></svg></span><span>${esc(s.siteName)}</span>`;
+  const tg = safeUrl(s.telegram);
+  $('#app').innerHTML = `
+  <div class="wrap">
+    <div class="hero" id="home">
+      <div class="eyebrow">${esc(s.uni)} · ${esc(s.college)}</div>
+      <h1>${esc(s.siteName)}</h1>
+      <svg class="ecg" viewBox="0 0 420 46"><path d="M0 23h110l10-4 8 4h16l9-20 12 40 11-28 7 8h237"/></svg>
+      <div class="chips"><span class="chip">${esc(s.stage)}</span><span class="chip">${esc(s.group)}</span></div>
+      <p class="tag">${esc(s.tagline)}</p>
+      <div class="countdown">
+        <div class="lbl">أقرب موعد قادم</div>
+        <div class="ttl" id="cd-title">—</div>
+        <div class="cd"><div><b id="cd-d">0</b><span>يوم</span></div><div><b id="cd-h">0</b><span>ساعة</span></div><div><b id="cd-m">0</b><span>دقيقة</span></div><div><b id="cd-s">0</b><span>ثانية</span></div></div>
+      </div>
+      <div class="heroBtns"><a class="btn" href="#schedule">جدول اليوم</a>${tg ? `<a class="btn ghost" href="${esc(tg)}" target="_blank" rel="noopener">قناة تلغرام</a>` : ''}</div>
+    </div>
+
+    <div class="two">
+      <div class="panel"><h3>📅 محاضرات اليوم — ${DAYS[new Date().getDay()]}</h3>${renderToday()}</div>
+      <div class="panel"><h3>⏳ المواعيد القادمة</h3>${renderNext()}</div>
+    </div>
+
+    <section class="sec" id="schedule"><div class="sechead"><span class="no">01</span><h2>الجداول</h2>${admBtn('data-a="add-sched" data-day="0"', '+ إضافة محاضرة', '')}</div>${renderSchedule()}</section>
+    <section class="sec" id="exams"><div class="sechead"><span class="no">02</span><h2>الامتحانات</h2>${admBtn('data-a="add-exam"', '+ إضافة امتحان', '')}</div>${renderExams()}</section>
+    <section class="sec" id="assignments"><div class="sechead"><span class="no">03</span><h2>الواجبات</h2>${admBtn('data-a="add-asg"', '+ إضافة واجب', '')}</div>${renderAssignments()}</section>
+    <section class="sec" id="alerts"><div class="sechead"><span class="no">04</span><h2>التنبيهات والإشعارات</h2>${admBtn('data-a="add-alert"', '+ إضافة تنبيه', '')}</div>${renderAlerts()}</section>
+    <section class="sec" id="subjects"><div class="sechead"><span class="no">05</span><h2>المواد والمحاضرات</h2>${admBtn('data-a="add-subj"', '+ إضافة مادة', '')}</div>
+      <p class="hint">اضغط على اسم المادة لتظهر ملفات المحاضرات (نظري / عملي).</p>${renderSubjects()}</section>
+    <section class="sec" id="mcq"><div class="sechead"><span class="no">06</span><h2>أسئلة MCQ</h2>${admBtn('data-a="add-mcq"', '+ إضافة سؤال', '')}${admBtn('data-a="bulk-mcq"', '+ إضافة دفعة أسئلة')}</div>
+      <p class="hint">اختر المادة وابدأ الاختبار — تظهر الإجابة والشرح بعد كل سؤال.</p>${renderMcq()}</section>
+  </div>
+  <footer><div class="wrap">${esc(s.footer)}</div></footer>`;
+  tick();
+}
+
+function tick(){
+  const el = $('#cd-title'); if (!el) return;
+  const next = eventsList()[0];
+  if (!next){ el.textContent = 'لا توجد مواعيد قادمة 🎉'; ['d','h','m','s'].forEach(k => $('#cd-' + k).textContent = '0'); return; }
+  el.textContent = `${next.kind}: ${next.title}`;
+  let diff = Math.max(0, Math.floor((next.dt - new Date()) / 1000));
+  $('#cd-d').textContent = Math.floor(diff / 86400); diff %= 86400;
+  $('#cd-h').textContent = Math.floor(diff / 3600); diff %= 3600;
+  $('#cd-m').textContent = Math.floor(diff / 60);
+  $('#cd-s').textContent = diff % 60;
+}
+setInterval(tick, 1000);
+
+/* ============================== النوافذ والنماذج ============================== */
+let modalState = null;
+function closeModal(){ modalState = null; const m = $('#modal'); m.classList.remove('open'); m.innerHTML = ''; }
+function closeConfirm(){ const c = $('#cfm'); c.classList.remove('open'); c.innerHTML = ''; }
+function askConfirm(msg, yes){
+  const c = $('#cfm');
+  c.innerHTML = `<div class="box"><div class="mh"><h3>تأكيد</h3></div><div class="mb"><p>${esc(msg)}</p><div class="acts"><button class="btn danger" id="cfm-y">نعم</button><button class="btn ghost" id="cfm-n">إلغاء</button></div></div></div>`;
+  c.classList.add('open');
+  $('#cfm-n').onclick = closeConfirm;
+  $('#cfm-y').onclick = () => { closeConfirm(); yes(); };
+}
+function openBox(title, inner){
+  const m = $('#modal');
+  m.innerHTML = `<div class="box" role="dialog"><div class="mh"><h3>${title}</h3><button data-a="close" aria-label="إغلاق">✕</button></div><div class="mb">${inner}</div></div>`;
+  m.classList.add('open');
+}
+function fieldHtml(f, v){
+  const id = 'f_' + f.k, val = v ?? f.def ?? '';
+  let input;
+  if (f.type === 'textarea') input = `<textarea id="${id}" rows="3" placeholder="${esc(f.ph || '')}">${esc(val)}</textarea>`;
+  else if (f.type === 'select') input = `<select id="${id}">${f.options.map(o => `<option value="${esc(o.v)}" ${String(o.v) === String(val) ? 'selected' : ''}>${esc(o.t)}</option>`).join('')}</select>`;
+  else if (f.type === 'checkbox') input = `<label class="chk"><input type="checkbox" id="${id}" ${val ? 'checked' : ''}> ${esc(f.checkLabel || '')}</label>`;
+  else input = `<input id="${id}" type="${f.type || 'text'}" value="${esc(val)}" placeholder="${esc(f.ph || '')}" autocomplete="off">`;
+  return `<div class="fld ${f.ltr ? 'ltr' : ''}"><label for="${id}">${esc(f.label)}</label>${input}</div>`;
+}
+function openForm({title, fields, values = {}, onSave, onDelete, after, saveLabel = 'حفظ', extra = ''}){
+  modalState = {type:'form'};
+  openBox(esc(title), `<form id="frm" novalidate>${fields.map(f => fieldHtml(f, values[f.k])).join('')}${extra}
+    <div class="acts"><button class="btn" type="submit">${saveLabel}</button><button class="btn ghost" type="button" data-a="cancel">إلغاء</button><span class="sp"></span>
+    ${onDelete ? '<button class="btn danger" type="button" id="frmdel">🗑 حذف</button>' : ''}</div></form>`);
+  const finish = after || closeModal;
+  const frm = $('#frm');
+  const first = frm.querySelector('input:not([type=checkbox]),textarea,select'); if (first) first.focus();
+  frm._cancel = finish;
+  frm.addEventListener('submit', e => {
+    e.preventDefault();
+    const out = {};
+    for (const f of fields){
+      const el = $('#f_' + f.k);
+      out[f.k] = f.type === 'checkbox' ? el.checked : el.value.trim();
+      if (f.required && !out[f.k]){ toast('أكمل الحقل: ' + f.label); el.focus(); return; }
+    }
+    if (onSave(out) === false) return;
+    finish();
+  });
+  if (onDelete) $('#frmdel').onclick = () => askConfirm('تأكيد الحذف النهائي؟', () => { onDelete(); finish(); });
+}
+const subjOptions = () => [{v:'', t:'— غير محدد —'}, ...S.subjects.map(s => ({v:s.id, t:s.name}))];
+const kindOptions = [{v:'theory', t:'نظري'}, {v:'practical', t:'عملي'}];
+const byId = (arr, id) => arr.find(x => x.id === id);
+const del = (arr, id) => { const i = arr.findIndex(x => x.id === id); if (i > -1) arr.splice(i, 1); };
+
+/* ----- جدول ----- */
+function formSched(id, day){
+  const x = id ? byId(S.schedule, id) : {day, start:'08:30', end:'10:30', kind:'theory'};
+  openForm({
+    title: id ? 'تعديل محاضرة' : 'إضافة محاضرة',
+    values: x,
+    fields: [
+      {k:'day', label:'اليوم', type:'select', options: DAYS.map((d, i) => ({v:i, t:d}))},
+      {k:'subjectId', label:'المادة', type:'select', options: subjOptions()},
+      {k:'kind', label:'النوع', type:'select', options: kindOptions},
+      {k:'start', label:'من', type:'time', required:true, ltr:true},
+      {k:'end', label:'إلى', type:'time', ltr:true},
+      {k:'room', label:'القاعة / المختبر'},
+      {k:'doctor', label:'المحاضر (اختياري)'}
+    ],
+    onSave: v => { v.day = +v.day; if (id) Object.assign(x, v); else S.schedule.push({id:uid(), ...v}); save('تم الحفظ'); },
+    onDelete: id ? () => { del(S.schedule, id); save('تم الحذف'); } : null
+  });
+}
+/* ----- امتحان ----- */
+function formExam(id){
+  const x = id ? byId(S.exams, id) : {date: todayStr(), time:'09:00', type:'نظري'};
+  openForm({
+    title: id ? 'تعديل امتحان' : 'إضافة امتحان', values: x,
+    fields: [
+      {k:'title', label:'عنوان الامتحان', required:true, ph:'مثلاً: امتحان شهري'},
+      {k:'subjectId', label:'المادة', type:'select', options: subjOptions()},
+      {k:'type', label:'النوع', type:'select', options:['نظري','عملي','كويز','شهري','نهائي','أخرى'].map(t => ({v:t, t}))},
+      {k:'date', label:'التاريخ', type:'date', required:true, ltr:true},
+      {k:'time', label:'الوقت', type:'time', ltr:true},
+      {k:'room', label:'القاعة'},
+      {k:'notes', label:'ملاحظات', type:'textarea'}
+    ],
+    onSave: v => { if (id) Object.assign(x, v); else S.exams.push({id:uid(), ...v}); save('تم الحفظ'); },
+    onDelete: id ? () => { del(S.exams, id); save('تم الحذف'); } : null
+  });
+}
+/* ----- واجب ----- */
+function formAsg(id){
+  const x = id ? byId(S.assignments, id) : {date: todayStr(), time:'23:59'};
+  openForm({
+    title: id ? 'تعديل واجب' : 'إضافة واجب', values: x,
+    fields: [
+      {k:'title', label:'عنوان الواجب', required:true},
+      {k:'subjectId', label:'المادة', type:'select', options: subjOptions()},
+      {k:'date', label:'آخر موعد للتسليم', type:'date', required:true, ltr:true},
+      {k:'time', label:'الوقت', type:'time', ltr:true},
+      {k:'link', label:'رابط (اختياري)', ltr:true, ph:'https://...'},
+      {k:'notes', label:'ملاحظات', type:'textarea'}
+    ],
+    onSave: v => { if (id) Object.assign(x, v); else S.assignments.push({id:uid(), ...v}); save('تم الحفظ'); },
+    onDelete: id ? () => { del(S.assignments, id); save('تم الحذف'); } : null
+  });
+}
+/* ----- تنبيه ----- */
+function formAlert(id){
+  const x = id ? byId(S.alerts, id) : {date: todayStr(), level:'info'};
+  openForm({
+    title: id ? 'تعديل تنبيه' : 'إضافة تنبيه', values: x,
+    fields: [
+      {k:'title', label:'العنوان', required:true},
+      {k:'body', label:'النص', type:'textarea'},
+      {k:'level', label:'الأهمية', type:'select', options:[{v:'info', t:'🔵 معلومة'}, {v:'warn', t:'🟡 تنبيه'}, {v:'important', t:'🔴 مهم'}]},
+      {k:'date', label:'التاريخ', type:'date', ltr:true},
+      {k:'pinned', label:'التثبيت', type:'checkbox', checkLabel:'تثبيت في أعلى القائمة'}
+    ],
+    onSave: v => { if (id) Object.assign(x, v); else S.alerts.push({id:uid(), ...v}); save('تم الحفظ'); },
+    onDelete: id ? () => { del(S.alerts, id); save('تم الحذف'); } : null
+  });
+}
+/* ----- مادة ----- */
+function formSubj(id){
+  const x = id ? byId(S.subjects, id) : {icon:'📘'};
+  openForm({
+    title: id ? 'تعديل مادة' : 'إضافة مادة', values: x,
+    fields: [
+      {k:'name', label:'اسم المادة', required:true},
+      {k:'icon', label:'رمز تعبيري (إيموجي)', ph:'📘'},
+      {k:'doctor', label:'اسم التدريسي (اختياري)'}
+    ],
+    onSave: v => { if (id) Object.assign(x, v); else S.subjects.push({id:uid(), files:[], ...v}); save('تم الحفظ'); },
+    onDelete: id ? () => { del(S.subjects, id); save('تم الحذف'); } : null
+  });
+}
+
+/* ----- نافذة المادة (ملفات نظري / عملي) ----- */
+function openSubject(id, tab){
+  const s = subj(id);
+  if (!s){ toast('هذه المادة غير محددة'); return; }
+  modalState = {type:'subject', id, tab: tab || (modalState && modalState.type === 'subject' && modalState.id === id ? modalState.tab : 'theory')};
+  drawSubject();
+}
+function drawSubject(){
+  const {id, tab} = modalState, s = subj(id);
+  if (!s){ closeModal(); return; }
+  const files = s.files.filter(f => f.kind === tab);
+  const cnt = k => s.files.filter(f => f.kind === k).length;
+  const adm = isAdmin();
+  openBox(`${esc(s.icon || '📘')} ${esc(s.name)}`, `
+    ${s.doctor ? `<p class="hint">${esc(s.doctor)}</p>` : ''}
+    <div class="tabs">
+      <button class="${tab === 'theory' ? 'on' : ''}" data-a="subj-tab" data-tab="theory">📘 نظري (${cnt('theory')})</button>
+      <button class="${tab === 'practical' ? 'on' : ''}" data-a="subj-tab" data-tab="practical">🔬 عملي (${cnt('practical')})</button>
+    </div>
+    ${files.length ? files.map(f => { const u = safeUrl(f.url); return `<div class="file">
+      <span class="fi">📄</span>
+      <div class="fb"><b>${esc(f.title)}</b>${f.note ? `<small>${esc(f.note)}</small>` : ''}</div>
+      ${u ? `<a class="btn sm" href="${esc(u)}" target="_blank" rel="noopener">فتح</a>` : '<span class="badge past">بلا رابط</span>'}
+      ${admBtn(`data-a="edit-file" data-id="${f.id}"`, '✎')}
+    </div>`; }).join('') : `<p class="empty">لا توجد ملفات ${tab === 'theory' ? 'نظرية' : 'عملية'} بعد</p>`}
+    ${admBtn(`data-a="add-file" data-kind="${tab}"`, '+ إضافة ملف', '')}
+  `);
+}
+function formFile(fid, kind){
+  const {id} = modalState, s = subj(id);
+  const f = fid ? s.files.find(x => x.id === fid) : {kind};
+  const back = () => openSubject(id, kind);
+  openForm({
+    title: fid ? 'تعديل ملف' : 'إضافة ملف محاضرة', values: f, after: back,
+    fields: [
+      {k:'title', label:'عنوان الملف / المحاضرة', required:true, ph:'مثلاً: محاضرة 1 — مقدمة'},
+      {k:'kind', label:'القسم', type:'select', options: kindOptions},
+      {k:'url', label:'رابط الملف (Google Drive / تلغرام / أي رابط)', ltr:true, ph:'https://...'},
+      {k:'note', label:'ملاحظة (اختياري)'}
+    ],
+    onSave: v => { if (fid) Object.assign(f, v); else s.files.push({id:uid(), ...v}); kind = v.kind; save('تم الحفظ'); },
+    onDelete: fid ? () => { s.files.splice(s.files.findIndex(x => x.id === fid), 1); save('تم الحذف'); } : null
+  });
+}
+function refreshModal(){ if (modalState && modalState.type === 'subject') drawSubject(); }
+
+/* ----- أسئلة MCQ ----- */
+function formMcq(id){
+  const x = id ? byId(S.mcq, id) : {};
+  const v0 = {subjectId:x.subjectId || '', q:x.q || '', correct:x.correct ?? 0, exp:x.exp || ''};
+  LET.forEach((L, i) => v0['o' + i] = (x.options || [])[i] || '');
+  openForm({
+    title: id ? 'تعديل سؤال' : 'إضافة سؤال MCQ', values: v0,
+    fields: [
+      {k:'subjectId', label:'المادة', type:'select', options: subjOptions()},
+      {k:'q', label:'نص السؤال', type:'textarea', required:true},
+      {k:'o0', label:'الخيار A', required:true}, {k:'o1', label:'الخيار B', required:true},
+      {k:'o2', label:'الخيار C'}, {k:'o3', label:'الخيار D'}, {k:'o4', label:'الخيار E (اختياري)'},
+      {k:'correct', label:'الإجابة الصحيحة', type:'select', options: LET.map((L, i) => ({v:i, t:L}))},
+      {k:'exp', label:'شرح الإجابة (اختياري)', type:'textarea'}
+    ],
+    onSave: v => {
+      const options = []; let correct = -1;
+      LET.forEach((L, i) => { if (v['o' + i]){ if (i === +v.correct) correct = options.length; options.push(v['o' + i]); } });
+      if (correct < 0){ toast('الإجابة الصحيحة يجب أن تكون خياراً مكتوباً'); return false; }
+      const rec = {subjectId:v.subjectId, q:v.q, options, correct, exp:v.exp};
+      if (id) Object.assign(x, rec); else S.mcq.push({id:uid(), ...rec});
+      save('تم الحفظ');
+    },
+    onDelete: id ? () => { del(S.mcq, id); save('تم الحذف'); } : null
+  });
+}
+const LMAP = {a:0,b:1,c:2,d:3,e:4,'أ':0,'ا':0,'ب':1,'ج':2,'د':3,'ه':4,'هـ':4};
+function parseMcq(text){
+  const out = []; let bad = 0;
+  text.replace(/\r/g, '').split(/\n\s*\n/).forEach(block => {
+    block = block.trim(); if (!block) return;
+    const qs = [], opts = []; let ans = -1, exp = '';
+    block.split('\n').forEach(line => {
+      line = line.trim(); if (!line) return;
+      let m;
+      if ((m = line.match(/^(?:الجواب|الاجابة|الإجابة|answer|ans)\s*[:：]\s*(\S+)/i))){
+        const t = m[1].replace(/[\)\.]/g, '').toLowerCase();
+        ans = /^[1-5]$/.test(t) ? +t - 1 : (t in LMAP ? LMAP[t] : -1);
+      } else if ((m = line.match(/^(?:الشرح|شرح|explanation)\s*[:：]\s*(.+)$/i))) exp = m[1];
+      else if ((m = line.match(/^(هـ|[A-Ea-eأابجده])\s*[\)\.\-:：]\s*(.+)$/)) && (opts.length || qs.length)){
+        const idx = LMAP[m[1].toLowerCase()];
+        if (idx === opts.length) opts.push(m[2].trim()); else qs.push(line);
+      } else if (!opts.length) qs.push(line);
+      else opts[opts.length - 1] += ' ' + line;
+    });
+    if (qs.length && opts.length >= 2 && ans >= 0 && ans < opts.length) out.push({q:qs.join('\n'), options:opts, correct:ans, exp});
+    else bad++;
+  });
+  return {out, bad};
+}
+function formBulk(){
+  openForm({
+    title:'إضافة دفعة أسئلة', saveLabel:'إضافة الأسئلة',
+    values:{subjectId:''},
+    fields:[
+      {k:'subjectId', label:'المادة (لكل الأسئلة)', type:'select', options: subjOptions()},
+      {k:'text', label:'الأسئلة', type:'textarea', required:true, ph:'اكتب أو الصق الأسئلة هنا'}
+    ],
+    extra:`<p class="hint">اترك سطراً فارغاً بين كل سؤال والذي بعده. الصيغة:<br><span style="direction:ltr;display:block;text-align:start;white-space:pre">ما هو أكبر عضو في جسم الإنسان؟
+A) القلب
+B) الجلد
+C) الكبد
+D) الرئة
+الجواب: B
+الشرح: الجلد أكبر عضو (اختياري)</span>يمكنك استخدام أ ب ج د بدل A B C D.</p>`,
+    onSave: v => {
+      const {out, bad} = parseMcq(v.text);
+      if (!out.length){ toast('لم أستطع قراءة أي سؤال — راجع الصيغة'); return false; }
+      out.forEach(r => S.mcq.push({id:uid(), subjectId:v.subjectId, ...r}));
+      save(`تمت إضافة ${out.length} سؤال` + (bad ? ` — تعذّر قراءة ${bad}` : ''));
+    }
+  });
+  const ta = $('#f_text'); if (ta) ta.rows = 10;
+}
+
+/* ----- الإعدادات / كلمة المرور / الدخول ----- */
+function formSettings(){
+  openForm({
+    title:'إعدادات الموقع والتصميم', values:S.settings, saveLabel:'حفظ الإعدادات',
+    fields:[
+      {k:'siteName', label:'اسم الموقع', required:true},
+      {k:'uni', label:'الجامعة'}, {k:'college', label:'الكلية'},
+      {k:'stage', label:'المرحلة'}, {k:'group', label:'الكروب / الشعبة'},
+      {k:'tagline', label:'الجملة التعريفية', type:'textarea'},
+      {k:'telegram', label:'رابط قناة / كروب تلغرام', ltr:true, ph:'https://t.me/...'},
+      {k:'footer', label:'نص أسفل الصفحة'},
+      {k:'primary', label:'اللون الأساسي (البرغندي)', type:'color'},
+      {k:'accent', label:'لون التمييز', type:'color'}
+    ],
+    extra:`<p class="hint">ألوان مقترحة: برغندي <b>#7b1226</b> · أحمر غامق <b>#5c0a1a</b> · تمييز وردي ذهبي <b>#e8b4a0</b></p>`,
+    onSave: v => { Object.assign(S.settings, v); save('تم حفظ الإعدادات'); }
+  });
+}
+function formPass(){
+  openForm({
+    title:'تغيير كلمة المرور', saveLabel:'تغيير',
+    fields:[
+      {k:'cur', label:'كلمة المرور الحالية', type:'password', required:true},
+      {k:'n1', label:'كلمة المرور الجديدة (6 أحرف فأكثر)', type:'password', required:true},
+      {k:'n2', label:'تأكيد كلمة المرور الجديدة', type:'password', required:true}
+    ],
+    onSave: v => {
+      if (passHashOf(v.cur) !== S.settings.passHash){ toast('كلمة المرور الحالية خاطئة'); return false; }
+      if (v.n1.length < 6){ toast('كلمة المرور قصيرة'); return false; }
+      if (v.n1 !== v.n2){ toast('التأكيد غير مطابق'); return false; }
+      S.settings.passHash = passHashOf(v.n1); save('تم تغيير كلمة المرور — صدّر ونشر الملف لتعتمد للجميع');
+    }
+  });
+}
+let fails = 0, lockUntil = 0;
+function formLogin(){
+  openForm({
+    title:'🔒 دخول المشرف', saveLabel:'دخول',
+    fields:[{k:'p', label:'كلمة المرور', type:'password', required:true}],
+    onSave: v => {
+      if (Date.now() < lockUntil){ toast('انتظر قليلاً ثم أعد المحاولة'); return false; }
+      if (passHashOf(v.p) === S.settings.passHash){ fails = 0; sessionStorage.setItem(ADMKEY, '1'); render(); toast('أهلاً بك أيها المشرف'); }
+      else { if (++fails >= 5){ lockUntil = Date.now() + 30000; fails = 0; } toast('كلمة المرور خاطئة'); return false; }
+    }
+  });
+}
+
+/* ----- تصدير / استيراد ----- */
+function exportData(){
+  const blob = new Blob([JSON.stringify(S, null, 2)], {type:'application/json'});
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'data.json';
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  toast('تم تنزيل data.json — ارفعه بجانب index.html في GitHub');
+}
+
+/* ============================== الأحداث ============================== */
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-a]');
+  if (!el){ if (e.target.id === 'modal') closeModal(); if (e.target.id === 'cfm') closeConfirm(); return; }
+  const a = el.dataset.a, id = el.dataset.id, adm = isAdmin();
+  const needAdm = ['add-sched','edit-sched','add-exam','edit-exam','add-asg','edit-asg','add-alert','edit-alert','add-subj','edit-subj','add-file','edit-file','settings','pass','export','import','revert','wipe','add-mcq','edit-mcq','bulk-mcq'];
+  if (needAdm.includes(a) && !adm) return;
+  switch (a){
+    case 'close': closeModal(); break;
+    case 'cancel': { const f = el.closest('form'); (f && f._cancel ? f._cancel : closeModal)(); break; }
+    case 'theme': localStorage.setItem(THEMEKEY, document.documentElement.dataset.theme === 'light' ? 'dark' : 'light'); applyTheme(); break;
+    case 'lock': adm ? toast('أنت في وضع المشرف') : formLogin(); break;
+    case 'logout': sessionStorage.removeItem(ADMKEY); render(); toast('تم الخروج'); break;
+    case 'settings': formSettings(); break;
+    case 'pass': formPass(); break;
+    case 'export': exportData(); break;
+    case 'import': $('#importfile').click(); break;
+    case 'revert': askConfirm('سيتم حذف تعديلاتك غير المنشورة على هذا الجهاز وتحميل النسخة المنشورة. متأكد؟', () => { try { localStorage.removeItem(DKEY); } catch(_){} loadData(true).then(() => { render(); toast('تم التحميل'); }); }); break;
+    case 'wipe': askConfirm('سيتم حذف كل المواد والجداول والامتحانات والواجبات والتنبيهات والأسئلة نهائياً (الإعدادات تبقى). بعدها اضغط «تصدير ونشر» حتى تنحذف عند الجميع. متأكد؟', () => { S.subjects = []; S.schedule = []; S.exams = []; S.assignments = []; S.alerts = []; S.mcq = []; closeModal(); save('تم مسح كل البيانات'); }); break;
+    case 'add-sched': formSched(null, +el.dataset.day || 0); break;
+    case 'edit-sched': formSched(id); break;
+    case 'add-exam': formExam(null); break;
+    case 'edit-exam': formExam(id); break;
+    case 'add-asg': formAsg(null); break;
+    case 'edit-asg': formAsg(id); break;
+    case 'add-alert': formAlert(null); break;
+    case 'edit-alert': formAlert(id); break;
+    case 'add-subj': formSubj(null); break;
+    case 'edit-subj': formSubj(id); break;
+    case 'open-subj': openSubject(id); break;
+    case 'subj-tab': modalState.tab = el.dataset.tab; drawSubject(); break;
+    case 'add-mcq': formMcq(null); break;
+    case 'edit-mcq': formMcq(id); break;
+    case 'bulk-mcq': formBulk(); break;
+    case 'start-quiz': startQuiz(el.dataset.sid); break;
+    case 'quiz-pick': if (quiz && quiz.picked === null){ const q = byId(S.mcq, quiz.ids[quiz.i]); quiz.picked = +el.dataset.i; if (q && quiz.picked === q.correct) quiz.score++; else quiz.wrong.push(quiz.ids[quiz.i]); drawQuiz(); } break;
+    case 'quiz-next': if (quiz){ quiz.i++; quiz.picked = null; drawQuiz(); } break;
+    case 'quiz-wrong': if (quiz && quiz.wrong.length){ quiz = {sid:quiz.sid, ids:shuffle(quiz.wrong), i:0, picked:null, score:0, wrong:[]}; drawQuiz(); } break;
+    case 'add-file': formFile(null, el.dataset.kind); break;
+    case 'edit-file': formFile(id, modalState.tab); break;
+    case 'toggle-done': { const d = getDone(); if (el.checked) d[id] = 1; else delete d[id]; try { localStorage.setItem(DONEKEY, JSON.stringify(d)); } catch(_){} render(); break; }
+  }
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape'){ if ($('#cfm').classList.contains('open')) closeConfirm(); else closeModal(); }
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('subj')){ e.preventDefault(); openSubject(e.target.dataset.id); }
+});
+$('#importfile').addEventListener('change', e => {
+  const f = e.target.files[0]; if (!f) return;
+  const r = new FileReader();
+  r.onload = () => { try { const d = JSON.parse(r.result); if (!d.settings && !d.subjects) throw 0; askConfirm('سيتم استبدال البيانات الحالية بالملف المستورد. متأكد؟', () => { S = normalize(d); save('تم الاستيراد'); }); } catch(_){ toast('ملف غير صالح'); } };
+  r.readAsText(f); e.target.value = '';
+});
+
+/* ============================== بدء التشغيل ============================== */
+loadData().then(render);
+</script>
+</body>
+</html>
